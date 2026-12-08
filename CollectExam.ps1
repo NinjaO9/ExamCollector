@@ -100,10 +100,12 @@ function Remove-Submission
 {
     param([string]$Source)
 
-    Write-Host "Directory to delete:" -ForegroundColor Yellow
+    Write-Host "`nWARNING: ALL files and subdirectories will be deleted. (This includes files that were not collected!)" -ForegroundColor Yellow
+    Write-Host "`nPlease confirm that this directory contains ONLY exam-related content." -ForegroundColor Yellow
+    Write-Host "(No worries, if you feel uncomfortable using this script to handle deletion, then you can close it now and delete manually)."
+    Write-Host "`nDirectory:"
     Write-Host $Source
-
-    $confirm = Read-Host "Delete original submission? (Y/N)"
+    $confirm = Read-Host "`nDelete the above directory? (Y/N)"
 
     if ($confirm -ne "Y" -and $confirm -ne "y")
     {
