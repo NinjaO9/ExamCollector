@@ -113,7 +113,9 @@ function Remove-Submission
         return
     }
 
-    Remove-Item -LiteralPath $Source -Recurse -Force -WhatIf # Keeping WhatIf for now. It might be good to include some validation beforehand.
+    Remove-Item -LiteralPath $Source -Recurse -Force
+
+    Write-Host "Content at $Source has successfully been deleted." -ForegroundColor Green 
 }
 
 function Main
