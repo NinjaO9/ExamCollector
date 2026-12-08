@@ -16,7 +16,9 @@ $AllowedFiles = @(
     "*.vcxproj",
     "*.vcxproj.filters",
     "*.c",
+    "*.cpp",
     "*.h",
+    "*.hpp",
     "*.txt"
 )
 
