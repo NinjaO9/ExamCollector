@@ -83,8 +83,9 @@ function Copy-Submission
 
     Write-Host "Collecting submission..." -ForegroundColor Cyan # Adding some *spice*. Que Caliente, as they say
 
+    # Flags to help specifiy copy details. (subdir, retries, wait btwn retries, excl junctions, don't go in .vs/)
     & robocopy $Source $Destination @AllowedFiles `
-        /S /R:1 /W:1 /XJ /XD .vs ` # Flags to specifiy copy details. (subdir, retries, wait btwn retries, excl junctions, don't go in .vs/)
+        /S /R:1 /W:1 /XJ /XD .vs `
         /NJH /NJS /NDL /NFL /NP | Out-Null # Prevent random ahh outputs to terminal
 
     if ($LASTEXITCODE -ge 8)
@@ -93,6 +94,24 @@ function Copy-Submission
     }
 
     Write-Host "[OK] Transfer completed." -ForegroundColor Green
+}
+
+function Remove-Submission
+{
+    param([string]$Source)
+
+    Write-Host "Directory to delete:" -ForegroundColor Yellow
+    Write-Host $Source
+
+    $confirm = Read-Host "Delete original submission? (Y/N)"
+
+    if ($confirm -ne "Y" -and $confirm -ne "y")
+    {
+        Write-Host "[INFO] Original submission preserved."
+        return
+    }
+
+    Remove-Item -LiteralPath $Source -Recurse -Force -WhatIf # Keeping WhatIf for now. It might be good to include some validation beforehand.
 }
 
 function Main
@@ -108,6 +127,8 @@ function Main
         Copy-Submission -Source $source -Destination $destination
 
         Write-Host "[OK] Collection complete. Please check $destination to confirm." -ForegroundColor Green
+
+        Remove-Submission -Source $source
     }
     catch
     {
