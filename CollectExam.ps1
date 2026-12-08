@@ -109,13 +109,29 @@ function Remove-Submission
 
     if ($confirm -ne "Y" -and $confirm -ne "y")
     {
-        Write-Host "[INFO] Original submission preserved."
+        $confirm = Read-Host "`nWould you like to place the directory into the recycling bin for manual review? (Y/N)"
+        if ($confirm -ne "Y" -and $confirm -ne "y")
+        {
+            Write-Host "[INFO] Original submission preserved."
+            return
+        }
+        
+        Add-Type -AssemblyName Microsoft.VisualBasic
+
+        [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory(
+            $Source,
+            [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
+            [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin
+        )
+
+        Write-Host "[OK] Content at $Source has been moved to the Recycling Bin. Please manually delete the contents." -ForegroundColor Green
+
         return
     }
 
     Remove-Item -LiteralPath $Source -Recurse -Force
 
-    Write-Host "Content at $Source has successfully been deleted." -ForegroundColor Green 
+    Write-Host "[OK] Content at $Source has successfully been deleted." -ForegroundColor Green 
 }
 
 function Main
